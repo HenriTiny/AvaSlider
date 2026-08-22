@@ -1,0 +1,14 @@
+#app {
+    width: 600px;
+    max-width: 100%;
+    height: 300px;
+    background-color: aliceblue;
+    position: relative;
+    overflow: hidden;
+    margin: 5rem auto;
+}
+
+#mySlider {
+    position: relative;
+    height: 100%;
+}
