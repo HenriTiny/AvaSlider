@@ -9,11 +9,13 @@
 	Issues: 
 
  */
+import Panel from "./Panel.js";
 
 export default class AvaSlider {
 	constructor(element, options = {}) {
 		this.root = this.resolveElement(element);
 		this.options = options;
+		this.panels = this.createPanels();
 		this.init();
 	}
 
@@ -24,12 +26,23 @@ export default class AvaSlider {
 			: element;
 
 	}
+	createPanels() {
+
+		const elements = this.root.querySelectorAll(".ava-panel");
+		const panels = [];
+		elements.forEach(element => {
+			const panel = new Panel(element);
+			panels.push(panel);
+		});
+		return panels;
+	}
 
 
 	init() {
 
-		console.log(this.root)
-		console.log(this.options)
+		//console.log(this.root)
+		//console.log(this.options)
+		console.log(this.panels)
 
 		return this;
 	}
