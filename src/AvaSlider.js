@@ -39,12 +39,20 @@ export default class AvaSlider {
 		return panels;
 	}
 
+	assignPanels() {
+		const activeCells = this.grid.cells.filter(cell => cell.active);
+		for (let i = 0; i < this.panels.length; i++) {
+			this.panels[i].cell = activeCells[i];
+		}
+	}
+
 
 	init() {
 
+		this.assignPanels();
 		//console.log(this.root)
 		//console.log(this.options)
-		console.log(this.grid)
+		console.log(this.panels)
 
 		return this;
 	}
