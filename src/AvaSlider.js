@@ -10,12 +10,14 @@
 
  */
 import Panel from "./Panel.js";
+import Grid from "./Grid.js";
 
 export default class AvaSlider {
 	constructor(element, options = {}) {
 		this.root = this.resolveElement(element);
 		this.options = options;
 		this.panels = this.createPanels();
+		this.grid = new Grid(this.options.layout);
 		this.init();
 	}
 
@@ -42,7 +44,7 @@ export default class AvaSlider {
 
 		//console.log(this.root)
 		//console.log(this.options)
-		console.log(this.panels)
+		console.log(this.grid)
 
 		return this;
 	}
