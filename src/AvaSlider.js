@@ -57,13 +57,33 @@ export default class AvaSlider {
 			height: rect.height
 		};
 	}
+	addPanelsToViewport() {
+		this.panels.forEach(panel => {
+			this.viewport.append(panel);
+		});
+	}
+	positionPanels() {
+
+		this.panels.forEach(panel => {
+			const x = panel.cell.column * this.viewport.size.width;
+			const y = panel.cell.row * this.viewport.size.height;
+
+			panel.element.style.width = `${this.viewport.size.width}px`;
+			panel.element.style.height = `${this.viewport.size.height}px`;
+
+			panel.element.style.left = `${x}px`;
+			panel.element.style.top = `${y}px`;
+		});
+
+	}
 
 
 	init() {
 
 		this.assignPanels();
-		//console.log(this.root)
-		//console.log(this.options)
+		this.addPanelsToViewport();
+		this.positionPanels();
+
 		console.log(this.viewport)
 
 		return this;
