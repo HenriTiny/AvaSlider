@@ -11,13 +11,18 @@
  */
 import Panel from "./Panel.js";
 import Grid from "./Grid.js";
+import Viewport from "./Viewport.js";
 
 export default class AvaSlider {
 	constructor(element, options = {}) {
 		this.root = this.resolveElement(element);
 		this.options = options;
-		this.panels = this.createPanels();
+		this.container = this.root.parentNode;
 		this.grid = new Grid(this.options.layout);
+		this.size = this.getContainerSize();
+		this.panels = this.createPanels();
+		this.viewport = new Viewport(this);
+
 		this.init();
 	}
 
@@ -45,6 +50,13 @@ export default class AvaSlider {
 			this.panels[i].cell = activeCells[i];
 		}
 	}
+	getContainerSize() {
+		const rect = this.container.getBoundingClientRect();
+		return {
+			width: rect.width,
+			height: rect.height
+		};
+	}
 
 
 	init() {
@@ -52,7 +64,7 @@ export default class AvaSlider {
 		this.assignPanels();
 		//console.log(this.root)
 		//console.log(this.options)
-		console.log(this.panels)
+		console.log(this.viewport)
 
 		return this;
 	}
