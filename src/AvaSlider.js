@@ -76,9 +76,22 @@ export default class AvaSlider {
 			panel.element.style.left = `${x}px`;
 			panel.element.style.top = `${y}px`;
 		});
-
 	}
 
+	goToPanel(panel, animate = true) {
+		const x = panel.cell.column * this.viewport.size.width;
+		const y = panel.cell.row * this.viewport.size.height;
+		this.animator.move(x, y, animate);
+	}
+
+	goToStartPanel() {
+		for (const panel of this.panels) {
+			if (panel.cell.start) {
+				this.goToPanel(panel, false);
+				break;
+			}
+		}
+	}
 
 	init() {
 
@@ -86,7 +99,8 @@ export default class AvaSlider {
 		this.addPanelsToViewport();
 		this.positionPanels();
 
-		console.log(this.animator)
+		this.goToStartPanel();
+		//console.log(this.animator)
 
 		return this;
 	}

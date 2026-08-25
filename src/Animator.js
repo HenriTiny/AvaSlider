@@ -11,9 +11,13 @@ export default class Animator {
         this.easing = "cubic-bezier(.4, 0, .2, 1)";
     }
 
-    move(x, y) {
+    move(x, y, animate = true) {
 
-        this.viewport.element.style.transition = `transform ${this.duration}ms ${this.easing}`;
+        if (animate) {
+            this.viewport.element.style.transition = `transform ${this.duration}ms ${this.easing}`;
+        } else {
+            this.viewport.element.style.transition = "none";
+        }
 
         this.viewport.element.style.transform = `translate3d(${-x}px, ${-y}px, 0)`;
 
