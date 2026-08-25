@@ -12,6 +12,7 @@
 import Panel from "./Panel.js";
 import Grid from "./Grid.js";
 import Viewport from "./Viewport.js";
+import Animator from "./Animator.js";
 
 export default class AvaSlider {
 	constructor(element, options = {}) {
@@ -22,6 +23,7 @@ export default class AvaSlider {
 		this.size = this.getContainerSize();
 		this.panels = this.createPanels();
 		this.viewport = new Viewport(this);
+		this.animator = new Animator(this.viewport);
 
 		this.init();
 	}
@@ -84,7 +86,7 @@ export default class AvaSlider {
 		this.addPanelsToViewport();
 		this.positionPanels();
 
-		console.log(this.viewport)
+		console.log(this.animator)
 
 		return this;
 	}
