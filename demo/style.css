@@ -23,3 +23,9 @@ html, body {
 .ava-panel{
     position: absolute;
 }
+
+.ava-navigation{
+    position: absolute;
+	top: 10px;
+	left: 10px;
+}

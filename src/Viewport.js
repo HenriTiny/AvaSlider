@@ -16,7 +16,7 @@ export default class Viewport {
 
     create() {
         const viewport = document.createElement("div");
-        viewport.className = "es-viewport";
+        viewport.className = "ava-viewport";
         this.slider.root.innerHTML = "";
         this.slider.root.appendChild(viewport);
         return viewport;

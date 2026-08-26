@@ -1,6 +1,11 @@
 /*
-
-	Name: AvaSlider
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+░░░░░░░██░░░░██░░░░██░░░░██░░░░█████░██░░░░██░█████░░█████░█████░░░░░
+░░░░░░████░░░██░░░░██░░░████░░░██░░░░██░░░░██░██░░██░██░░░░██░░██░░░░
+░░░░░██░░██░░░██░░██░░░██░░██░░█████░██░░░░██░██░░██░████░░█████░░░░░
+░░░░████████░░░████░░░████████░░░░██░██░░░░██░██░░██░██░░░░██░░██░░░░
+░░░░██░░░░██░░░░██░░░░██░░░░██░█████░█████░██░█████░░█████░██░░██░░░░
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
 	Version: 1.0.0
 	Author: Henri Issoufou
 	Website: https://henri-issoufou.dev
@@ -13,6 +18,7 @@ import Panel from "./Panel.js";
 import Grid from "./Grid.js";
 import Viewport from "./Viewport.js";
 import Animator from "./Animator.js";
+import Navigation from "./Navigation.js";
 
 export default class AvaSlider {
 	constructor(element, options = {}) {
@@ -24,6 +30,7 @@ export default class AvaSlider {
 		this.panels = this.createPanels();
 		this.viewport = new Viewport(this);
 		this.animator = new Animator(this.viewport);
+		this.navigation = new Navigation(this);
 
 		this.init();
 	}
@@ -98,9 +105,8 @@ export default class AvaSlider {
 		this.assignPanels();
 		this.addPanelsToViewport();
 		this.positionPanels();
-
 		this.goToStartPanel();
-		//console.log(this.animator)
+		console.log(this.navigation)
 
 		return this;
 	}
