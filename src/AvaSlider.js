@@ -19,6 +19,7 @@ import Grid from "./Grid.js";
 import Viewport from "./Viewport.js";
 import Animator from "./Animator.js";
 import Navigation from "./Navigation.js";
+import MiniMap from "./MiniMap.js";
 
 export default class AvaSlider {
 	constructor(element, options = {}) {
@@ -32,6 +33,7 @@ export default class AvaSlider {
 		this.animator = new Animator(this.viewport);
 		this.navigation = new Navigation(this);
 
+
 		this.init();
 	}
 
@@ -43,7 +45,6 @@ export default class AvaSlider {
 
 	}
 	createPanels() {
-
 		const elements = this.root.querySelectorAll(".ava-panel");
 		const panels = [];
 		elements.forEach(element => {
@@ -89,6 +90,14 @@ export default class AvaSlider {
 		const x = panel.cell.column * this.viewport.size.width;
 		const y = panel.cell.row * this.viewport.size.height;
 		this.animator.move(x, y, animate);
+
+		if (this.navigation) {
+			this.navigation.setActive(panel);
+		}
+
+		if (this.map) {
+			this.map.setActive(panel);
+		}
 	}
 
 	goToStartPanel() {
@@ -105,8 +114,11 @@ export default class AvaSlider {
 		this.assignPanels();
 		this.addPanelsToViewport();
 		this.positionPanels();
+
+		this.map = new MiniMap(this);
+
 		this.goToStartPanel();
-		console.log(this.navigation)
+		//console.log(this.navigation)
 
 		return this;
 	}
