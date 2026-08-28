@@ -1,11 +1,11 @@
 /*
-░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
-░░░░░░░██░░░░██░░░░██░░░░██░░░░█████░██░░░░██░█████░░█████░█████░░░░░
-░░░░░░████░░░██░░░░██░░░████░░░██░░░░██░░░░██░██░░██░██░░░░██░░██░░░░
-░░░░░██░░██░░░██░░██░░░██░░██░░█████░██░░░░██░██░░██░████░░█████░░░░░
-░░░░████████░░░████░░░████████░░░░██░██░░░░██░██░░██░██░░░░██░░██░░░░
-░░░░██░░░░██░░░░██░░░░██░░░░██░█████░█████░██░█████░░█████░██░░██░░░░
-░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+░░░░░░░██░░░░██░░░░██░░░░██░░░░███████░██░░░░░██░█████░░███████░█████░░░░░
+░░░░░░████░░░██░░░░██░░░████░░░██░░░░░░██░░░░░██░██░░██░██░░░░░░██░░██░░░░
+░░░░░██░░██░░░██░░██░░░██░░██░░███████░██░░░░░██░██░░██░████░░░░█████░░░░░
+░░░░████████░░░████░░░████████░░░░░░██░██░░░░░██░██░░██░██░░░░░░██░░██░░░░
+░░░░██░░░░██░░░░██░░░░██░░░░██░███████░██████░██░█████░░███████░██░░██░░░░
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
 	Version: 1.0.0
 	Author: Henri Issoufou
 	Website: https://henri-issoufou.dev
@@ -32,17 +32,16 @@ export default class AvaSlider {
 		this.viewport = new Viewport(this);
 		this.animator = new Animator(this.viewport);
 		this.navigation = new Navigation(this);
+		this.current = null;
 
 
 		this.init();
 	}
 
 	resolveElement(element) {
-
 		return typeof element === "string"
 			? document.querySelector(element)
 			: element;
-
 	}
 	createPanels() {
 		const elements = this.root.querySelectorAll(".ava-panel");
@@ -60,6 +59,7 @@ export default class AvaSlider {
 			this.panels[i].cell = activeCells[i];
 		}
 	}
+
 	getContainerSize() {
 		const rect = this.container.getBoundingClientRect();
 		return {
@@ -67,13 +67,14 @@ export default class AvaSlider {
 			height: rect.height
 		};
 	}
+
 	addPanelsToViewport() {
 		this.panels.forEach(panel => {
 			this.viewport.append(panel);
 		});
 	}
-	positionPanels() {
 
+	positionPanels() {
 		this.panels.forEach(panel => {
 			const x = panel.cell.column * this.viewport.size.width;
 			const y = panel.cell.row * this.viewport.size.height;
@@ -90,7 +91,7 @@ export default class AvaSlider {
 		const x = panel.cell.column * this.viewport.size.width;
 		const y = panel.cell.row * this.viewport.size.height;
 		this.animator.move(x, y, animate);
-
+		this.current = panel;
 		if (this.navigation) {
 			this.navigation.setActive(panel);
 		}
@@ -109,6 +110,15 @@ export default class AvaSlider {
 		}
 	}
 
+	handleResize() {
+		const size = this.getContainerSize();
+		this.viewport.resize(size);
+		this.positionPanels()
+		if (this.current) {
+			this.goToPanel(this.current, false);
+		}
+	}
+
 	init() {
 
 		this.assignPanels();
@@ -118,7 +128,12 @@ export default class AvaSlider {
 		this.map = new MiniMap(this);
 
 		this.goToStartPanel();
-		//console.log(this.navigation)
+
+		this.resizeObserver = new ResizeObserver(() => {
+			this.handleResize();
+		});
+		this.resizeObserver.observe(this.container);
+
 
 		return this;
 	}

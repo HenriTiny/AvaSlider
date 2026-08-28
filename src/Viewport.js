@@ -31,4 +31,11 @@ export default class Viewport {
         this.element.appendChild(panel.element);
     }
 
+    resize(size) {
+        this.size = size;
+        const width = this.slider.grid.columns * size.width;
+        const height = this.slider.grid.rows * size.height;
+        this.setSize(width, height);
+    }
+
 }

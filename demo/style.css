@@ -29,6 +29,9 @@ html, body {
 	top: 10px;
 	left: 10px;
 }
+.ava-navigation a.active {
+	color: #333;
+}
 
 .ava-minimap {
 	position: absolute;
