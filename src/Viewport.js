@@ -9,8 +9,6 @@ export default class Viewport {
         this.slider = slider;
         this.element = this.create();
         this.size = slider.getContainerSize();
-        this.width = slider.grid.columns * this.size.width;
-        this.height = slider.grid.rows * this.size.height;
         this.setSize();
     }
 
@@ -23,8 +21,11 @@ export default class Viewport {
     }
 
     setSize() {
-        this.element.style.width = `${this.width}px`;
-        this.element.style.height = `${this.height}px`;
+        const width = this.slider.grid.columns * this.size.width;
+        const height = this.slider.grid.rows * this.size.height;
+
+        this.element.style.width = `${width}px`;
+        this.element.style.height = `${height}px`;
     }
 
     append(panel) {
@@ -33,9 +34,7 @@ export default class Viewport {
 
     resize(size) {
         this.size = size;
-        const width = this.slider.grid.columns * size.width;
-        const height = this.slider.grid.rows * size.height;
-        this.setSize(width, height);
+        this.setSize();
     }
 
 }

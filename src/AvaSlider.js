@@ -14,6 +14,7 @@
 	Issues: 
 
  */
+import defaults from "./defaults.js";
 import Panel from "./Panel.js";
 import Grid from "./Grid.js";
 import Viewport from "./Viewport.js";
@@ -24,14 +25,20 @@ import MiniMap from "./MiniMap.js";
 export default class AvaSlider {
 	constructor(element, options = {}) {
 		this.root = this.resolveElement(element);
-		this.options = options;
+		this.root.classList.add("ava-slider");
+		this.options = {
+			...defaults,
+			...options
+		};
 		this.container = this.root.parentNode;
 		this.grid = new Grid(this.options.layout);
 		this.size = this.getContainerSize();
 		this.panels = this.createPanels();
 		this.viewport = new Viewport(this);
 		this.animator = new Animator(this.viewport);
-		this.navigation = new Navigation(this);
+		if (this.options.navigation) {
+			this.navigation = new Navigation(this);
+		}
 		this.current = null;
 
 
@@ -125,7 +132,9 @@ export default class AvaSlider {
 		this.addPanelsToViewport();
 		this.positionPanels();
 
-		this.map = new MiniMap(this);
+		if (this.options.minimap) {
+			this.map = new MiniMap(this);
+		}
 
 		this.goToStartPanel();
 
