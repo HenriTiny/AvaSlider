@@ -17,6 +17,7 @@ export default class Navigation {
 		for (const panel of this.slider.panels) {
 			const link = document.createElement("a");
 
+			link.id = `ava-link-${panel.id}`;
 			link.href = `#${panel.id}`;
 			link.textContent = panel.title;
 
