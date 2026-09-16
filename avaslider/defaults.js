@@ -1,0 +1,7 @@
+export default {
+	navigation: true, // Enable links navigation 
+	minimap: true, // Enable map navigation 
+
+	time: 800, // transition time in milliseconds
+	easing: "cubic-bezier(.4, 0, .2, 1)" // easing function to use for the transition
+};

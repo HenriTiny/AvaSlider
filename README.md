@@ -22,7 +22,9 @@ The goal is simple: move between panels positioned on a two-dimensional grid ins
 
 ## Demo
 
-Coming soon
+AvaSlider is designed for portfolio websites, personal websites and other interfaces where a traditional slider does not provide enough freedom.
+
+[View the live demo](https://henritiny.github.io/AvaSlider/)
 
 ## Installation
 
@@ -111,9 +113,9 @@ Each cell can be active or inactive:
 
 ```js
 const layout = [
-  [{ active: 1 }, { active: 0 }, { active: 1 }],
+  [{ active: 0 }, { active: 1 }, { active: 0 }],
   [{ active: 1 }, { active: 1, start: 1 }, { active: 1 }],
-  [{ active: 1 }, { active: 0 }, { active: 1 }],
+  [{ active: 0 }, { active: 1 }, { active: 0 }],
 ];
 ```
 
