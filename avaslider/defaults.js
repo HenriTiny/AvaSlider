@@ -1,4 +1,9 @@
+/**
+ * AvaSlider
+ * defaults.js
+ */
 export default {
+	loader: true, // Enable or disable the loader
 	navigation: true, // Enable links navigation 
 	minimap: true, // Enable map navigation 
 

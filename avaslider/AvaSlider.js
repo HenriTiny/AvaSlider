@@ -14,6 +14,7 @@
 	Issues: 
 
  */
+import Loader from "./Loader.js";
 import defaults from "./defaults.js";
 import Panel from "./Panel.js";
 import Grid from "./Grid.js";
@@ -34,6 +35,9 @@ export default class AvaSlider {
 		this.grid = new Grid(this.options.layout);
 		this.size = this.getContainerSize();
 		this.panels = this.createPanels();
+		this.loader = this.options.loader
+			? new Loader(this)
+			: null;
 		this.viewport = new Viewport(this);
 		this.animator = new Animator(this.viewport);
 		if (this.options.navigation) {
@@ -138,11 +142,18 @@ export default class AvaSlider {
 
 		this.goToStartPanel();
 
+		if (this.loader) {
+			setTimeout(() => {
+				this.loader.hide();
+			}, 1000)
+		}
+		this.root.classList.add("is-ready");
+
+
 		this.resizeObserver = new ResizeObserver(() => {
 			this.handleResize();
 		});
 		this.resizeObserver.observe(this.container);
-
 
 		return this;
 	}
