@@ -1,6 +1,6 @@
 # AvaSlider
 
-A lightweight JavaScript slider inspired by A lightweight JavaScript slider inspired by [FerroSlider](https://github.com/HenriTiny/ferroslider-by-alessandro-ferrini), a jQuery plugin by Alessandro Ferrini.
+A lightweight JavaScript slider inspired by [FerroSlider](https://github.com/HenriTiny/ferroslider-by-alessandro-ferrini), a jQuery plugin by Alessandro Ferrini.
 
 AvaSlider is a modern JavaScript rewrite of an abandoned jQuery slider that I originally used as inspiration for its distinctive navigation effect.
 
