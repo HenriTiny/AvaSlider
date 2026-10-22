@@ -39,7 +39,7 @@ export default class AvaSlider {
 			? new Loader(this)
 			: null;
 		this.viewport = new Viewport(this);
-		this.animator = new Animator(this.viewport);
+		this.animator = new Animator(this.viewport, this.options);
 		if (this.options.navigation) {
 			this.navigation = new Navigation(this);
 		}
