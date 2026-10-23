@@ -22,6 +22,7 @@ import Viewport from "./Viewport.js";
 import Animator from "./Animator.js";
 import Navigation from "./Navigation.js";
 import MiniMap from "./MiniMap.js";
+import ExternalNavigation from "./ExternalNavigation.js";
 
 export default class AvaSlider {
 	constructor(element, options = {}) {
@@ -45,8 +46,8 @@ export default class AvaSlider {
 		}
 		this.current = null;
 
-
 		this.init();
+		this.externalNavigation = new ExternalNavigation(this);
 	}
 
 	resolveElement(element) {
@@ -96,6 +97,20 @@ export default class AvaSlider {
 			panel.element.style.left = `${x}px`;
 			panel.element.style.top = `${y}px`;
 		});
+	}
+
+
+	goTo(id, animate = true) {
+		const panel = this.panels.find(panel => panel.id === id);
+
+		if (!panel) {
+			console.warn(`AvaSlider: No panel found with id "${id}".`);
+			return this;
+		}
+
+		this.goToPanel(panel, animate);
+
+		return this;
 	}
 
 	goToPanel(panel, animate = true) {

@@ -19,7 +19,7 @@ const layout = [
     ]
 ];
 
-new AvaSlider("#mySlider", {
+const slider = new AvaSlider("#mySlider", {
     layout,
     navigation: true,
     minimap: true
