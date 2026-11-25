@@ -145,6 +145,20 @@ export default class AvaSlider {
 		}
 	}
 
+
+	destroy() {
+		if (this.externalNavigation) {
+			this.externalNavigation.destroy();
+		}
+
+		if (this.resizeObserver) {
+			this.resizeObserver.disconnect();
+		}
+
+		return this;
+	}
+
+
 	init() {
 
 		this.assignPanels();
