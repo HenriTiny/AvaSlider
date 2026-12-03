@@ -23,6 +23,7 @@ import Animator from "./Animator.js";
 import Navigation from "./Navigation.js";
 import MiniMap from "./MiniMap.js";
 import ExternalNavigation from "./ExternalNavigation.js";
+import BrowserHistory from "./BrowserHistory.js";
 
 export default class AvaSlider {
 	constructor(element, options = {}) {
@@ -48,6 +49,9 @@ export default class AvaSlider {
 
 		this.init();
 		this.externalNavigation = new ExternalNavigation(this);
+		this.browserHistory = this.options.history
+			? new BrowserHistory(this)
+			: null;
 	}
 
 	resolveElement(element) {
@@ -100,7 +104,7 @@ export default class AvaSlider {
 	}
 
 
-	goTo(id, animate = true) {
+	goTo(id, animate = true, updateHistory = true) {
 		const panel = this.panels.find(panel => panel.id === id);
 
 		if (!panel) {
@@ -108,22 +112,28 @@ export default class AvaSlider {
 			return this;
 		}
 
-		this.goToPanel(panel, animate);
+		this.goToPanel(panel, animate, updateHistory);
 
 		return this;
 	}
 
-	goToPanel(panel, animate = true) {
+	goToPanel(panel, animate = true, updateHistory = true) {
 		const x = panel.cell.column * this.viewport.size.width;
 		const y = panel.cell.row * this.viewport.size.height;
+
 		this.animator.move(x, y, animate);
 		this.current = panel;
+
 		if (this.navigation) {
 			this.navigation.setActive(panel);
 		}
 
 		if (this.map) {
 			this.map.setActive(panel);
+		}
+
+		if (updateHistory && this.browserHistory) {
+			this.browserHistory.push(panel);
 		}
 	}
 
@@ -141,7 +151,7 @@ export default class AvaSlider {
 		this.viewport.resize(size);
 		this.positionPanels()
 		if (this.current) {
-			this.goToPanel(this.current, false);
+			this.goToPanel(this.current, false, false);
 		}
 	}
 
@@ -153,6 +163,10 @@ export default class AvaSlider {
 
 		if (this.resizeObserver) {
 			this.resizeObserver.disconnect();
+		}
+
+		if (this.browserHistory) {
+			this.browserHistory.destroy();
 		}
 
 		return this;
